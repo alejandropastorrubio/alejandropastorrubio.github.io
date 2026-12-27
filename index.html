@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alejandro Pastor Rubio, AI engineer</title>
+<meta name="description" content="Travel through a 3D brain where each neuron is one of Alejandro Pastor Rubio's projects: LLM agents, RAG and machine learning.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alejandropastorrubio.github.io/">
+<meta property="og:title" content="Alejandro Pastor Rubio, AI engineer">
+<meta property="og:description" content="Travel through a 3D brain where each neuron is a project.">
+<meta property="og:image" content="https://alejandropastorrubio.github.io/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f1729">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Charis+SIL:wght@400;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="view" aria-hidden="true"></canvas>
+<div id="labels"></div>
+
+<header>
+  <a class="me" href="#top">Alejandro Pastor Rubio</a>
+  <nav id="regions" aria-label="Regions of the brain"></nav>
+</header>
+
+<main id="top">
+  <section class="stop open" data-stop="home">
+    <div class="copy">
+      <h1>Alejandro Pastor&nbsp;Rubio</h1>
+      <p class="role">AI engineer in London. LLM agents, RAG and machine learning in production.</p>
+      <p>Each neuron in this brain is one of my projects. Two are joined when they share a library.</p>
+      <p class="go"><a class="btn" id="enter" href="#marx">Travel through it</a> <a href="https://github.com/alejandropastorrubio">GitHub</a> <a href="https://www.linkedin.com/in/alejandro-pastor-rubio">LinkedIn</a></p>
+    </div>
+  </section>
+  <div id="stops"></div>
+  <section class="stop end" data-stop="end" id="contact">
+    <div class="copy">
+      <h2>That is the whole brain, for now</h2>
+      <p>I now build agentic AI for clients at RocaSalvatella, and I am studying for an MSc in Data Science and Machine Learning at UCL.</p>
+      <p>Open to industry-partnered MSc dissertation projects for summer 2027.</p>
+      <p class="go"><a class="btn" href="https://www.linkedin.com/in/alejandro-pastor-rubio">Write to me on LinkedIn</a> <a href="https://github.com/alejandropastorrubio">GitHub</a> <a href="#top">Back to the start</a></p>
+    </div>
+  </section>
+</main>
+
+<aside id="agent" aria-label="Ask the brain">
+  <div id="trace" hidden>
+    <ol id="steps"></ol>
+    <p id="answer" aria-live="polite"></p>
+    <div class="foot"><p class="fine">No language model here: a TF-IDF search over the READMEs, running in your browser.</p><button id="close" type="button">Close</button></div>
+  </div>
+  <div id="ideas" class="scroll"></div>
+  <form id="ask" autocomplete="off">
+    <label for="q">Ask the brain</label>
+    <input id="q" type="text" placeholder="e.g. voice agents, fraud, forecasting" maxlength="120" enterkeyhint="search">
+    <button class="btn" type="submit">Ask</button>
+  </form>
+</aside>
+
+<script src="data.js"></script>
+<script src="shape.js"></script>
+<script src="search.js"></script>
+<script src="vendor/three.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

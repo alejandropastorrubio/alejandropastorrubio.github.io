@@ -42,6 +42,13 @@ const BRAIN = {
     "Starlette",
     "Server-Sent Events"
    ],
+   "image": {
+    "src": "img/marx.webp",
+    "w": 462,
+    "h": 470,
+    "alt": "A claim checked in Marx: “Proposes twenty new bus routes”, marked True, with the source and the quote",
+    "caption": "A claim from a speech, marked true, with the document that proves it. Demo data."
+   },
    "readme": [
     "Real-time fact-checking, argument extraction, and topic mapping for parliamentary debates."
    ]
@@ -64,6 +71,13 @@ const BRAIN = {
     "FastAPI"
    ],
    "demo": "https://alejandropastorrubio.github.io/codex-hack/",
+   "image": {
+    "src": "img/naga.webp",
+    "w": 582,
+    "h": 582,
+    "alt": "The naga incident panel: elderly woman trapped in a car, knee-high water, two callers linked to the same incident",
+    "caption": "Two people call about the same emergency, and naga joins them into one incident. Simulated data."
+   },
    "readme": [
     "From a citizen's voice to a coordinated rescue.",
     "naga is a controlled simulation built for a hackathon.",
@@ -117,6 +131,13 @@ const BRAIN = {
     "Python",
     "SEC EDGAR data"
    ],
+   "image": {
+    "src": "img/tieout.webp",
+    "w": 530,
+    "h": 386,
+    "alt": "A tieout answer: Apple net income of 8.2 billion dollars, with the filing it comes from",
+    "caption": "One answer, and the exact filing that proves it."
+   },
    "readme": [
     "Checks every number an AI gives you about a company against the official filing it came from.",
     "Ask an AI how much a company earned and it answers with confidence.",
@@ -154,6 +175,13 @@ const BRAIN = {
     "Vitest"
    ],
    "demo": "https://alejandropastorrubio.github.io/beforepay/",
+   "image": {
+    "src": "img/beforepay.webp",
+    "w": 900,
+    "h": 1053,
+    "alt": "BeforePay warns that a link starting with paypal.com@ really goes to payments.example",
+    "caption": "The link looks like PayPal, but the money would go somewhere else. Example from the live demo."
+   },
    "readme": [
     "Understand a payment link before your money leaves.",
     "A familiar brand name, a padlock and a payment-provider logo can leave the most important question unanswered: who receives the money?",
@@ -209,6 +237,13 @@ const BRAIN = {
     "pandas",
     "SciPy"
    ],
+   "image": {
+    "src": "img/volatility.svg",
+    "w": 640,
+    "h": 480,
+    "alt": "Seven rival models compared with the transformer: three beat it and four lose to it on average",
+    "caption": "Each dot is a rival of the transformer, one day ahead. If its line crosses the centre, the gap could be luck."
+   },
    "readme": [
     "Can a small AI model predict how much a price will move better than the simple formulas used for decades?",
     "First answer, on Bitcoin: no sign of it.",
@@ -249,6 +284,13 @@ const BRAIN = {
     "NumPy",
     "pandas"
    ],
+   "image": {
+    "src": "img/quant.svg",
+    "w": 640,
+    "h": 464,
+    "alt": "Bars of rewards over 72 rounds with a threshold line at 20.1; two rewards are taken and each is followed by 15 shaded rounds of waiting",
+    "caption": "Round 1 in one picture: wait for a big reward, take it, sit out 15 rounds. Simulated rewards."
+   },
    "readme": [
     "Every round the server offers a reward.",
     "Accepting it adds the reward to your score and locks you out for the next 15 rounds; the game lasts 2000 rounds.",
@@ -292,7 +334,7 @@ const BRAIN = {
    ],
    "award": "23rd of 759 entries, More Than a Hack 2027",
    "text": "Says which team has the ball, 25 times a second, through a full FC Barcelona match, even when the ball disappears from the tracking data.",
-   "fact": "As a team we trained tree, sequence and player-set models on public matches, joined them with a decoder that knows how long possessions last, and judged every experiment with one shared harness.",
+   "fact": "As a team we trained several kinds of model on public matches, joined them with a decoder that knows how long possessions last, and judged every experiment with one shared harness.",
    "stack": [
     "Python",
     "PyTorch",
@@ -302,6 +344,13 @@ const BRAIN = {
    "link": {
     "label": "Interactive presentation",
     "url": "https://aleetreny.github.io/bcn-gradient-depression/"
+   },
+   "image": {
+    "src": "img/football.webp",
+    "w": 518,
+    "h": 344,
+    "alt": "A chalk drawing of a football pitch with two teams and a pass in flight, labelled “who has it?”",
+    "caption": "The ball is in the air between two teams. Who has it? From the team’s presentation."
    },
    "readme": [
     "Source: organisers’ final scoreboard, 20 November 2026.",
@@ -355,6 +404,13 @@ const BRAIN = {
     "PyTorch",
     "ImageNet"
    ],
+   "image": {
+    "src": "img/shift.svg",
+    "w": 640,
+    "h": 480,
+    "alt": "Bars of how much a network’s output changes when the picture moves: 0.234 for strided convolution, 0.116 for max pooling, 0.015 for average pooling",
+    "caption": "Move a picture a few pixels and the network should not care. How it shrinks the picture decides how much it does."
+   },
    "readme": [
     "Exact results without training, and what newer training recipes add.",
     "LeCun et al. (1998) wrote that convolutional networks combine local receptive fields, shared weights and sub-sampling \"to ensure some degree of shift, scale, and distortion invariance\".",
@@ -392,6 +448,13 @@ const BRAIN = {
     "Python",
     "JAX/Flax"
    ],
+   "image": {
+    "src": "img/twotowers.svg",
+    "w": 640,
+    "h": 464,
+    "alt": "Two towers, one for a person and one for a series, turning both into points on the same map",
+    "caption": "One tower describes you, the other describes each series, and the closest ones are recommended. Illustration."
+   },
    "readme": [
     "Weighted Average Method: Utilizes user-item relationships for quick and computationally efficient recommendations.",
     "Clustering-Based Method: Enhances accuracy by identifying patterns in the dataset using clustering techniques like K-Means and Gaussian Mixture Models.",
@@ -422,6 +485,13 @@ const BRAIN = {
     "Python",
     "PyTorch"
    ],
+   "image": {
+    "src": "img/data4good.webp",
+    "w": 900,
+    "h": 648,
+    "alt": "A map of central Berlin with coloured spots where accidents are more likely, strongest near Alexanderplatz",
+    "caption": "Berlin, with the places where an accident is more likely in red. Map © OpenStreetMap contributors."
+   },
    "readme": [
     "In our project, we've utilized the DWD Weather Data East Germany API to access accurate and up-to-date meteorological data from the eastern region of Germany.",
     "This API offers detailed information on weather conditions such as temperature, precipitation, wind speed, and more.",
@@ -472,6 +542,13 @@ const BRAIN = {
     "PyTorch",
     "COCO"
    ],
+   "image": {
+    "src": "img/caption.svg",
+    "w": 640,
+    "h": 464,
+    "alt": "A drawing of a dog jumping for a frisbee, and below it the sentence “a dog jumps for a red frisbee”",
+    "caption": "A picture goes in, a sentence comes out. Illustration."
+   },
    "readme": []
   },
   {
@@ -491,6 +568,13 @@ const BRAIN = {
     "Vite",
     "Vitest"
    ],
+   "image": {
+    "src": "img/race.webp",
+    "w": 900,
+    "h": 520,
+    "alt": "A race card: finish time 1:05:54, 2:54 behind the plan, strongest segment station 6, weakest segment run 8",
+    "caption": "The card you get after a race: your time, your best part and where you lost it. Invented race."
+   },
    "readme": [
     "Load the file from your sports watch and see where you won and lost time in a race of 8 runs and 8 workout stations.",
     "After a hybrid race, your watch gives you one long recording.",
@@ -537,6 +621,13 @@ const BRAIN = {
     "label": "What it builds on",
     "url": "https://github.com/avivcaspi/TennisProject"
    },
+   "image": {
+    "src": "img/tennis.svg",
+    "w": 640,
+    "h": 464,
+    "alt": "A tennis court seen from above with dots where the ball bounced, next to a question, the SQL query it becomes and the answer",
+    "caption": "Where the ball bounced, and a question answered from the data. Illustration."
+   },
    "readme": []
   },
   {
@@ -557,6 +648,13 @@ const BRAIN = {
     "Supabase",
     "WebCrypto"
    ],
+   "image": {
+    "src": "img/expenses.webp",
+    "w": 900,
+    "h": 884,
+    "alt": "Two phone screens: adding an expense of 12.40 pounds, and the list of past expenses",
+    "caption": "Type the amount, tap a category, done. Invented data."
+   },
    "readme": [
     "An expense tracker for one person: add a payment in seconds on the phone, and nobody but you can read it.",
     "I built it for a year of living in London.",

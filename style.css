@@ -20,14 +20,26 @@ nav a{flex:none;padding:10px 12px;font-size:14px;color:var(--soft);text-decorati
 nav a:hover{color:var(--ink)}nav a[aria-current]{color:var(--ink);background:#26334f}
 
 main{position:relative;z-index:2;pointer-events:none}
-@media(min-width:900px){body::before{content:"";position:fixed;z-index:1;inset:0 45% 0 0;background:linear-gradient(90deg,var(--bg) 35%,transparent);opacity:.86;pointer-events:none}}
+@media(min-width:900px){body::before{content:"";position:fixed;z-index:1;inset:0 45% 0 0;background:linear-gradient(90deg,var(--bg) 35%,transparent);opacity:.86;pointer-events:none}body.away::before{right:26%}}
 @media(min-width:900px) and (max-height:860px){.syn li:nth-child(n+4){display:none}}
+@media(min-width:900px) and (max-height:760px){.syn li:nth-child(n+2){display:none}.words h2{font-size:34px;margin-bottom:12px}.words .award{margin-bottom:12px}.words .say{font-size:17px}}
 .stop{min-height:125vh;min-height:125svh;display:flex;align-items:center;padding:90px var(--gut) 110px}
 .stop.open,.stop.end{min-height:100vh;min-height:100svh}
 .copy{width:min(430px,100%);pointer-events:auto}
 .stop.open .copy{width:min(480px,100%)}
+.copy.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(24px,3vw,44px);align-items:center;width:min(880px,66vw)}
+figure{margin:0}
+.zoom{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--deep);cursor:zoom-in}
+.zoom:hover{border-color:var(--gold)}
+.zoom img{display:block;width:100%;height:auto;max-height:min(52vh,440px);object-fit:contain}
+figcaption{margin-top:10px;font-size:15px;line-height:1.45;color:var(--ink)}
+dialog{border:0;padding:0;margin:auto;max-width:min(94vw,900px);max-height:94vh;overflow:auto;background:var(--deep);color:var(--ink);border-radius:18px}
+dialog::backdrop{background:#070b16d9}
+dialog img{display:block;width:auto;height:auto;max-width:100%;max-height:76vh;margin:0 auto}
+dialog p{margin:14px 20px 18px;font-size:16px;max-width:60ch}
+dialog .btn{position:sticky;top:10px;float:right;margin:10px 10px -54px 0;z-index:1}
 .role{font-size:20px;line-height:1.4}
-.copy>p{color:var(--soft)}.copy>.role,.copy>.say{color:var(--ink)}
+.copy>p,.words>p{color:var(--soft)}.copy>.role,.words>.say{color:var(--ink)}
 .where{font-size:15px;margin-bottom:10px}
 .award{display:inline-block;background:var(--gold);color:var(--deep);font-weight:600;font-size:15px;padding:4px 12px;border-radius:15px;margin-bottom:16px}
 .say{font-size:18px}
@@ -73,10 +85,12 @@ main{position:relative;z-index:2;pointer-events:none}
   .away #ideas{display:none}#trace{max-height:46svh}
   .stop.open{align-items:flex-start;padding-block:76px 0;min-height:100svh}
   .stop.end{align-items:flex-start;padding-block:90px 0;min-height:100svh}
-  .stop:not(.open):not(.end) .copy{width:min(560px,100%);margin-inline:auto;background:#0a1020e6;border-radius:20px;padding:20px}
+  .stop:not(.open):not(.end) .copy{width:min(720px,100%);margin-inline:auto;background:#0a1020e6;border-radius:20px;padding:20px}
   .stop.open p:not(.role):not(.go){display:none}
   .role{font-size:17px;margin-bottom:0}.go{margin-top:16px}h1{margin-bottom:10px}
   #agent{left:var(--gut);width:auto;bottom:12px}
 }
+@media(max-width:899px){.zoom img{max-height:34svh}.syn li:nth-child(n+3){display:none}}
+@media(max-width:600px){.copy.pair{grid-template-columns:minmax(0,1fr);gap:12px}.pair figure{order:-1}.zoom img{max-height:27svh}figcaption{font-size:14px;margin-top:8px}.pair .syn,.pair .where,.pair .words>p:not(.say):not(.go){display:none}.stop:not(.open):not(.end) .pair{padding:14px}.pair .go{margin-top:12px}}
 @media(max-width:560px){.me{display:none}nav{margin-left:0}.stack,.syn li:nth-child(n+3){display:none}.copy .say{font-size:16px}.copy p{font-size:15px;margin-bottom:10px}.stop h2{font-size:28px;margin-bottom:10px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

@@ -7,15 +7,24 @@ const region = id => BRAIN.regions.find(x => x.id === id);
 const linksOf = id => BRAIN.links.filter(l => l.a === id || l.b === id).map(l => ({ to: l.a === id ? l.b : l.a, via: l.via }));
 
 // ------------------------------------------------------------ text layer (works without WebGL)
-$('#stops').innerHTML = BRAIN.repos.map(r => `<section class="stop" id="${r.id}" data-stop="${r.id}"><div class="copy">
+$('#stops').innerHTML = BRAIN.repos.map(r => `<section class="stop" id="${r.id}" data-stop="${r.id}"><div class="copy pair"><div class="words">
   <p class="where">${region(r.region).lobe}: ${region(r.region).name.toLowerCase()}</p>
   <h2>${esc(r.name)}</h2>${r.award ? `<div class="award">${esc(r.award)}</div>` : ''}
   <p class="say">${esc(r.text)}</p><p>${esc(r.fact)}</p><p class="stack">${r.stack.map(esc).join(', ')}</p>
   <ul class="syn" aria-label="Connected projects">${linksOf(r.id).map(l => `<li><a href="#${l.to}"><b>${esc(byId[l.to].name)}</b><span>${l.via.length ? esc(l.via.join(', ')) : 'closest description'}</span></a></li>`).join('')}</ul>
-  <p class="go">${r.repo ? `<a class="btn" href="${repoUrl(r)}">Code</a>` : '<span>Code not public</span>'}${r.link ? `<a href="${r.link.url}">${esc(r.link.label)}</a>` : ''}${r.demo ? `<a href="${r.demo}">Live demo</a>` : ''}</p></div></section>`).join('');
+  <p class="go">${r.repo ? `<a class="btn" href="${repoUrl(r)}">Code</a>` : '<span>Code not public</span>'}${r.link ? `<a href="${r.link.url}">${esc(r.link.label)}</a>` : ''}${r.demo ? `<a href="${r.demo}">Live demo</a>` : ''}</p></div>
+  <figure><button type="button" class="zoom" data-zoom="${r.id}" aria-label="Enlarge the picture of ${esc(r.name)}"><img src="${r.image.src}" width="${r.image.w}" height="${r.image.h}" alt="${esc(r.image.alt)}"></button><figcaption>${esc(r.image.caption)}</figcaption></figure></div></section>`).join('');
 $('#regions').innerHTML = BRAIN.regions.map(g => `<a href="#${BRAIN.repos.find(r => r.region === g.id).id}" data-region="${g.id}">${g.name}</a>`).join('') + '<a href="#contact">Contact</a>';
 $('#labels').innerHTML = BRAIN.repos.map(r => `<a href="#${r.id}" data-id="${r.id}">${esc(r.name)}</a>`).join('');
 $('#ideas').innerHTML = ['voice agents', 'payment fraud', 'forecasting', 'research paper', 'hackathons he won'].map(t => `<button type="button">${t}</button>`).join('');
+
+const big = $('#big');
+$('#stops').addEventListener('click', e => {
+  const b = e.target.closest('[data-zoom]'); if (!b) return;
+  const m = byId[b.dataset.zoom].image, i = big.querySelector('img');
+  i.src = m.src; i.alt = m.alt; i.width = m.w; i.height = m.h; big.querySelector('p').textContent = m.caption; big.showModal();
+});
+big.addEventListener('click', e => { if (e.target === big || e.target.closest('button')) big.close(); });
 
 const stops = [...document.querySelectorAll('.stop')], ids = stops.map(s => s.dataset.stop);
 // jumping scrolls at once; the camera then flies there on its own
@@ -26,7 +35,7 @@ document.addEventListener('click', e => {
   go(id === 'top' ? 'home' : id === 'contact' ? 'end' : id);
 });
 addEventListener('keydown', e => {
-  if (/INPUT|TEXTAREA/.test(e.target.tagName)) return;
+  if (/INPUT|TEXTAREA/.test(e.target.tagName) || big.open) return;
   const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return;
   e.preventDefault(); go(ids[Math.min(ids.length - 1, Math.max(0, Math.round(where().f) + d))]);
 });
@@ -211,7 +220,7 @@ function layout() {
     if (id === 'end') return { ...home, th: near(-Math.PI / 2 + .55, last), ph: 1.2, ...(wide ? {} : { fy: .75, r: home.r * 1.25 }) };
     const n = nodes.find(x => x.id === id), d = n.v.clone().sub(V([0, .05, 0])).normalize(); d.y = d.y * .55 + .12; d.normalize();
     const th = near(Math.atan2(d.x, d.z) + .35, last); last = th;
-    return { t: n.v, th, ph: Math.acos(d.y), r: wide ? .62 : .8, fx: wide ? .68 : .5, fy: wide ? .44 : .3 };
+    return { t: n.v, th, ph: Math.acos(d.y), r: wide ? .62 : .8, fx: wide ? .84 : .5, fy: wide ? .42 : .17 };
   });
 }
 const now = {}, drag = { th: 0, ph: 0, on: false }, L = (a, b, k) => a + (b - a) * k;

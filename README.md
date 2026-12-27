@@ -7,6 +7,7 @@ Scroll to travel from neuron to neuron, drag to turn the brain, or ask it a ques
 - `shape.js`: the brain itself, a distance field folded by noise. There is no 3D model file.
 - `app.js`: the scene, the camera and the agent steps, with three.js.
 - `search.js`: a TF-IDF search over the project READMEs. It runs in the browser and uses no language model.
+- `img/`: one picture per project. Screens come from the projects themselves, and drawings are marked as illustrations.
 - `data.js`: the projects and their links, generated from their READMEs and dependency files.
 
 There is no build step: serve the folder with `python3 -m http.server`.

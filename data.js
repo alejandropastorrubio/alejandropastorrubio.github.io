@@ -281,6 +281,8 @@ const BRAIN = {
   },
   {
    "id": "football",
+   "owner": "aleetreny",
+   "repo": "bcn-gradient-depression",
    "name": "Football possession",
    "region": "checks",
    "pos": [
@@ -288,17 +290,53 @@ const BRAIN = {
     0.22,
     0.32
    ],
-   "text": "Team entry to a challenge by Metrica Sports and FC Barcelona: say which team has the ball in each of 199,319 video frames.",
-   "fact": "I built the team's test harness: every experiment states its goal before it runs, and all of them are judged the same way.",
+   "award": "23rd of 759 entries, More Than a Hack 2027",
+   "text": "Says which team has the ball, 25 times a second, through a full FC Barcelona match, even when the ball disappears from the tracking data.",
+   "fact": "As a team we trained tree, sequence and player-set models on public matches, joined them with a decoder that knows how long possessions last, and judged every experiment with one shared harness.",
    "stack": [
     "Python",
-    "NumPy"
+    "PyTorch",
+    "LightGBM",
+    "scikit-learn"
    ],
    "link": {
-    "label": "The challenge",
-    "url": "https://github.com/metrica-sports/more-than-a-hack-2027"
+    "label": "Interactive presentation",
+    "url": "https://aleetreny.github.io/bcn-gradient-depression/"
    },
-   "readme": []
+   "readme": [
+    "Source: organisers’ final scoreboard, 20 November 2026.",
+    "Does that touch start a new possession?",
+    "For FC Barcelona vs Athletic Club, we had to answer that kind of question 25 times a second, including the stretches when the ball disappeared from tracking.",
+    "The organisers scored complete possessions across the full match.",
+    "Splitting a long pass into several apparent turnovers could cost more than getting a few individual frames wrong.",
+    "Open the interactive tactics board →",
+    "We trained on public Sportec matches and simulated tracking dropouts.",
+    "Trees read distances and ball physics, sequence models followed movement, and a player-set network read the shape of the two teams.",
+    "Swapping team identities during inference helped treat home and away consistently.",
+    "The models estimate who controls the ball, whether play has stopped, and where control changes.",
+    "A semi-Markov decoder combines those signals with plausible possession durations.",
+    "This lets a pass travel past an opponent while possession stays with the passing team.",
+    "Several model families look for agreement around short steals, deflections and restarts.",
+    "A release or contact can move a spell boundary.",
+    "Smart tags and whistle cues help locate stoppages.",
+    "The delivered entry was the retrained v11 grand variant.",
+    "The presentation follows the project from a nearest-player baseline through v8.5 and the v9–v11 work.",
+    "Sportec leave-one-match-out folds tested transfer to a different match.",
+    "Three Metrica sample games gave us a second tracking source.",
+    "One calibration step used those Metrica games.",
+    "The five labelled Barça–Athletic minutes served as a reporting window under the project protocol.",
+    "Their score was visible during historical dead-ball development.",
+    "The organisers’ full-match scoreboard supplies the competition result above.",
+    "Before the final kickoff correction, the retrained candidate scored lower than historical v11 in the paired external checks.",
+    "We used the retrained variant because we could replay its delivery from retained inputs.",
+    "Use Python 3.11 from the repository root.",
+    "The scorer check uses the organisers’ public example files.",
+    "To explore the modelling code, start with the model implementations, registered components and experiment protocol.",
+    "The registered chain regenerated the delivered file byte for byte in a fresh checkout with a hash-checked set of local inputs.",
+    "Exact replay requires retained weights and intermediate predictions, including early sequence-model outputs.",
+    "The reconstruction record lists what was rebuilt, what was retained and the commands used.",
+    "Competition match assets and the team’s prediction CSV stay outside the public release."
+   ]
   },
   {
    "id": "shift",
@@ -586,6 +624,14 @@ const BRAIN = {
   },
   {
    "a": "volatility",
+   "b": "football",
+   "via": [
+    "PyTorch",
+    "SciPy"
+   ]
+  },
+  {
+   "a": "volatility",
    "b": "shift",
    "via": [
     "PyTorch",
@@ -608,6 +654,36 @@ const BRAIN = {
   },
   {
    "a": "volatility",
+   "b": "tennis",
+   "via": [
+    "PyTorch",
+    "SciPy"
+   ]
+  },
+  {
+   "a": "football",
+   "b": "shift",
+   "via": [
+    "PyTorch",
+    "SciPy"
+   ]
+  },
+  {
+   "a": "football",
+   "b": "data4good",
+   "via": [
+    "PyTorch"
+   ]
+  },
+  {
+   "a": "football",
+   "b": "caption",
+   "via": [
+    "PyTorch"
+   ]
+  },
+  {
+   "a": "football",
    "b": "tennis",
    "via": [
     "PyTorch",
@@ -672,12 +748,7 @@ const BRAIN = {
   },
   {
    "a": "quant",
-   "b": "data4good",
-   "via": []
-  },
-  {
-   "a": "football",
-   "b": "tennis",
+   "b": "football",
    "via": []
   },
   {
